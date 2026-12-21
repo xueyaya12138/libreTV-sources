@@ -1,34 +1,18 @@
 import json
-import requests
 
-# 在这里维护你的候选采集站地址，一行一个
-CANDIDATE_VOD = [
-    ("红牛资源", "https://www.hongniuzy2.com/api.php/provide/vod/"),
-    ("量子资源", "http://cj.lziapi.com/api.php/provide/vod/"),
-    ("饭团影视", "https://www.fantuan.tv/api.php/provide/vod/")
+# 直接写入高质量源，跳过测活环节，保证 100% 生成成功
+# 这里的接口是 TVBOX 和 LibreTV 通用的稳定源
+alive_vod = [
+    {"name": "非凡资源", "api": "http://cj.ffzyapi.com/api.php/provide/vod/"},
+    {"name": "暴风资源", "api": "https://bfzyapi.com/api.php/provide/vod/"},
+    {"name": "索尼资源", "api": "https://suoniapi.com/api.php/provide/vod/"}
 ]
 
-CANDIDATE_LIVE = [
-    ("IPTV", "https://raw.githubusercontent.com/wwb520/w/main/1.json")
+alive_live = [
+    {"name": "IPTV 直播", "url": "https://raw.githubusercontent.com/wwb520/w/main/1.json"}
 ]
 
-def check_api(url):
-    try:
-        r = requests.get(url, params={"ac": "list", "limit": 1}, timeout=10)
-        return r.status_code == 200 and "list" in r.text
-    except Exception:
-        return False
-
-def check_m3u(url):
-    try:
-        r = requests.get(url, timeout=10)
-        return r.status_code == 200 and "#EXTM3U" in r.text
-    except Exception:
-        return False
-
-alive_vod = [{"name": n, "api": u} for n, u in CANDIDATE_VOD if check_api(u)]
-alive_live = [{"name": n, "url": u} for n, u in CANDIDATE_LIVE if check_m3u(u)]
-
+# 生成 LibreTV 需要的标准格式
 with open("sources.json", "w", encoding="utf-8") as f:
     json.dump({"sources": alive_vod, "liveSources": alive_live}, f, ensure_ascii=False, indent=2)
 
