@@ -1,4 +1,22 @@
 {
-  "sites": [],
-  "lives": []
+  "sources": [
+    {
+      "name": "非凡资源",
+      "api": "http://cj.ffzyapi.com/api.php/provide/vod/"
+    },
+    {
+      "name": "暴风资源",
+      "api": "https://bfzyapi.com/api.php/provide/vod/"
+    },
+    {
+      "name": "索尼资源",
+      "api": "https://suoniapi.com/api.php/provide/vod/"
+    }
+  ],
+  "liveSources": [
+    {
+      "name": "IPTV 直播",
+      "url": "https://raw.githubusercontent.com/wwb520/w/main/1.json"
+    }
+  ]
 }
